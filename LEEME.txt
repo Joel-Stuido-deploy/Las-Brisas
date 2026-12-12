@@ -1,0 +1,13 @@
+POLLERIA LAS BRISAS
+
+Subir: copia TODO el contenido de esta carpeta a tu repositorio de GitHub
+(index.html, admin.html, content.json, img/, fonts/) y activa GitHub Pages.
+
+Editar: entra a  tu-web/admin.html
+1. Abre "Conexion con GitHub" y pon usuario, repositorio, rama y un token
+   fine-grained (permiso Contents: Read and write, solo ese repositorio).
+2. Cambia promociones, carta, fotos o datos del local.
+3. Toca "Publicar cambios". Se ve en 1 o 2 minutos.
+
+Sin token: "Descargar content.json" y sube ese archivo al repositorio.
+Nota: index.html no carga la carta si lo abres con doble clic; necesita hosting.

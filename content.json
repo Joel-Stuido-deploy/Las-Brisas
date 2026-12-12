@@ -1,0 +1,347 @@
+{
+ "negocio": {
+  "nombre": "Pollería Las Brisas",
+  "titular": "Donde el sabor se cocina a la brasa",
+  "whatsapp": "51945131905",
+  "direccion": "Mz. J Lote 19, Las Brisas, El Indio, Castilla",
+  "pagos": "Aceptamos tarjetas y Yape",
+  "maps": "https://maps.app.goo.gl/Nq2ki3fkgBbNunDT8",
+  "facebook": "https://www.facebook.com/share/1QmJWJmBGi/"
+ },
+ "banner": "img/banner.jpg",
+ "cuposAt": null,
+ "promos": [
+  {
+   "id": "p0",
+   "img": "img/promos0.jpg",
+   "name": "Promo familiar",
+   "price": 100,
+   "desc": "2 pollos familiares + 1/4 de pollo gratis",
+   "cupos": null
+  },
+  {
+   "id": "p1",
+   "img": "img/promos1.jpg",
+   "name": "Familiar con guarniciones",
+   "price": 100,
+   "desc": "2 pollos familiares con sus guarniciones + 1/4 gratis",
+   "cupos": null
+  },
+  {
+   "id": "p2",
+   "img": "img/promos2.jpg",
+   "name": "1 pollo familiar",
+   "price": 45,
+   "desc": "Papas, ensalada, arroz chaufa, cremas y gaseosa",
+   "cupos": null
+  },
+  {
+   "id": "p3",
+   "img": "img/promos3.jpg",
+   "name": "1/2 pollo",
+   "price": 26,
+   "desc": "Papas, ensalada, arroz chaufa, cremas y gaseosa",
+   "cupos": null
+  },
+  {
+   "id": "p4",
+   "img": "img/promos4.jpg",
+   "name": "1/4 de pollo",
+   "price": 15,
+   "desc": "Papas, ensalada, arroz chaufa, cremas y gaseosa personal",
+   "cupos": null
+  },
+  {
+   "id": "p5",
+   "img": "img/promos5.jpg",
+   "name": "1/4 de pollo con ensalada",
+   "price": 15,
+   "desc": "Papas, ensalada, arroz chaufa y gaseosa personal",
+   "cupos": null
+  },
+  {
+   "id": "p6",
+   "img": "img/promos6.jpg",
+   "name": "Trío marino",
+   "price": 45,
+   "desc": "Nuestro trío marino para compartir",
+   "cupos": null
+  },
+  {
+   "id": "p7",
+   "img": "img/promos7.jpg",
+   "name": "Salchipapa",
+   "price": 6,
+   "desc": "Papas fritas con salchicha y cremas",
+   "cupos": null
+  }
+ ],
+ "platos": [
+  {
+   "id": "f0",
+   "img": "img/platos0.jpg",
+   "cap": "Pollo a la brasa"
+  },
+  {
+   "id": "f1",
+   "img": "img/platos1.jpg",
+   "cap": "Al fuego de leña"
+  },
+  {
+   "id": "f2",
+   "img": "img/platos2.jpg",
+   "cap": "Trío marino"
+  },
+  {
+   "id": "f3",
+   "img": "img/platos3.jpg",
+   "cap": "Ceviche"
+  },
+  {
+   "id": "f4",
+   "img": "img/platos4.jpg",
+   "cap": "Ceviche mixto"
+  },
+  {
+   "id": "f5",
+   "img": "img/platos5.jpg",
+   "cap": "Sudado"
+  },
+  {
+   "id": "f6",
+   "img": "img/platos6.jpg",
+   "cap": "Arroz chaufa"
+  },
+  {
+   "id": "f7",
+   "img": "img/platos7.jpg",
+   "cap": "Arroz marino"
+  },
+  {
+   "id": "f8",
+   "img": "img/platos8.jpg",
+   "cap": "Carne frita"
+  },
+  {
+   "id": "f9",
+   "img": "img/platos9.jpg",
+   "cap": "Ronda"
+  },
+  {
+   "id": "f10",
+   "img": "img/platos10.jpg",
+   "cap": "Trío para compartir"
+  },
+  {
+   "id": "f11",
+   "img": "img/platos11.jpg",
+   "cap": "Pollo para llevar"
+  },
+  {
+   "id": "f12",
+   "img": "img/platos12.jpg",
+   "cap": "Combos para llevar"
+  },
+  {
+   "id": "f13",
+   "img": "img/platos13.jpg",
+   "cap": "Alitas y brasa"
+  },
+  {
+   "id": "f14",
+   "img": "img/platos14.jpg",
+   "cap": "Pedidos al por mayor"
+  },
+  {
+   "id": "f15",
+   "img": "img/platos15.jpg",
+   "cap": "Arroz con mariscos"
+  }
+ ],
+ "carta": [
+  {
+   "id": "c0",
+   "name": "Pollo a la brasa",
+   "icon": "pollo",
+   "img": "img/platos0.jpg",
+   "items": [
+    {
+     "id": "c0-0",
+     "n": "1/4 de pollo",
+     "p": "S/ 15",
+     "cupos": null
+    },
+    {
+     "id": "c0-1",
+     "n": "1/2 pollo",
+     "p": "S/ 26",
+     "cupos": null
+    },
+    {
+     "id": "c0-2",
+     "n": "1 pollo familiar",
+     "p": "S/ 45",
+     "cupos": null
+    },
+    {
+     "id": "c0-3",
+     "n": "Promo 2 pollos + 1/4",
+     "p": "S/ 100",
+     "cupos": null
+    },
+    {
+     "id": "c0-4",
+     "n": "Salchipapa",
+     "p": "S/ 6",
+     "cupos": null
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "name": "Ceviches",
+   "icon": "ceviche",
+   "img": "img/platos3.jpg",
+   "items": [
+    {
+     "id": "c1-0",
+     "n": "Caballa",
+     "p": "S/ 15 · 20 · 25",
+     "cupos": null
+    },
+    {
+     "id": "c1-1",
+     "n": "Mixto",
+     "p": "S/ 20 · 25 · 30",
+     "cupos": null
+    },
+    {
+     "id": "c1-2",
+     "n": "Filete",
+     "p": "S/ 20 · 25 · 30",
+     "cupos": null
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "name": "Marino",
+   "icon": "marino",
+   "img": "img/platos2.jpg",
+   "items": [
+    {
+     "id": "c2-0",
+     "n": "Chicharrón de pescado",
+     "p": "S/ 20 · 25 · 30",
+     "cupos": null
+    },
+    {
+     "id": "c2-1",
+     "n": "Arroz con mariscos",
+     "p": "S/ 20 · 25 · 30",
+     "cupos": null
+    },
+    {
+     "id": "c2-2",
+     "n": "Trío marino",
+     "p": "S/ 45",
+     "cupos": null
+    },
+    {
+     "id": "c2-3",
+     "n": "Cachema encebollada",
+     "p": "S/ 25 · 30",
+     "cupos": null
+    },
+    {
+     "id": "c2-4",
+     "n": "Sudado de cabrilla",
+     "p": "S/ 30 · 40",
+     "cupos": null
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "name": "Carnes",
+   "icon": "carne",
+   "img": "img/platos8.jpg",
+   "items": [
+    {
+     "id": "c3-0",
+     "n": "Chicharrón de pollo",
+     "p": "S/ 20 · 25 · 30",
+     "cupos": null
+    },
+    {
+     "id": "c3-1",
+     "n": "Lomito saltado",
+     "p": "S/ 15 · 20 · 25",
+     "cupos": null
+    },
+    {
+     "id": "c3-2",
+     "n": "Ronda criolla",
+     "p": "S/ 40 · 60",
+     "cupos": null
+    },
+    {
+     "id": "c3-3",
+     "n": "Seco de chabelo",
+     "p": "S/ 20 · 30 · 40",
+     "cupos": null
+    },
+    {
+     "id": "c3-4",
+     "n": "Chancho a la caja china",
+     "p": "S/ 25 · 30 · 40",
+     "cupos": null
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "name": "Bebidas",
+   "icon": "bebida",
+   "img": "",
+   "items": [
+    {
+     "id": "c4-0",
+     "n": "Cristal",
+     "p": "S/ 6",
+     "cupos": null
+    },
+    {
+     "id": "c4-1",
+     "n": "Cerveza negra",
+     "p": "S/ 8",
+     "cupos": null
+    },
+    {
+     "id": "c4-2",
+     "n": "Pepsi 3 L",
+     "p": "S/ 10",
+     "cupos": null
+    },
+    {
+     "id": "c4-3",
+     "n": "Pepsi 1.5 L",
+     "p": "S/ 6",
+     "cupos": null
+    },
+    {
+     "id": "c4-4",
+     "n": "Pepsi personal",
+     "p": "S/ 2",
+     "cupos": null
+    },
+    {
+     "id": "c4-5",
+     "n": "Agua San Carlos",
+     "p": "S/ 1.50",
+     "cupos": null
+    }
+   ]
+  }
+ ]
+}

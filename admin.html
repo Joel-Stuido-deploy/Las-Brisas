@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Pollería Las Brisas</title>
+<link rel="icon" href="img/isotipo.png">
+<style>
+@font-face{font-family:Brasa;src:url(fonts/bitter.woff) format("woff");font-weight:100 900}
+@font-face{font-family:Texto;src:url(fonts/dmsans.woff) format("woff");font-weight:100 1000}
+:root{color-scheme:dark;--bg:#140a07;--card:#26150e;--line:#4a2a1b;--fg:#fff4e4;--mut:#c9ab93;--y:#ffc21a;--ink:#1c0b05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Texto,system-ui,sans-serif;padding-bottom:130px}
+.w{max-width:860px;margin:auto;padding:0 16px}
+header{display:flex;align-items:center;gap:12px;padding:16px 0}header img{width:48px;height:48px}
+h1,h2,h3{font-family:Brasa,Georgia,serif;margin:0}h1{font-size:21px;margin-right:auto}h2{font-size:24px;margin:22px 0 6px}
+p{color:var(--mut);margin:4px 0 12px;font-size:14px}a{color:var(--y)}
+button,.file{font:700 14px Texto,sans-serif;border:1px solid var(--line);background:#33190f;color:var(--fg);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.pri{background:var(--y);border-color:var(--y);color:var(--ink)}button.del{color:#ff9d8f}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:16px Texto,sans-serif}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}label input,label select{margin-top:3px;color:var(--fg)}
+details.gh{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}summary{cursor:pointer;font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+.tabs button{flex:1;white-space:nowrap}.tabs button.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.prom{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.ph{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000;border-radius:8px;display:block}
+.file{display:block;text-align:center;margin-top:6px;padding:8px;font-size:13px}.file input{display:none}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) 84px auto;gap:6px;margin-bottom:6px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fotos .card{margin:0;padding:8px}.fotos .ph{object-fit:cover;margin-bottom:6px}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#26150efa;border-top:2px solid var(--y);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:9}
+.savebar .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0}.savebar span{flex:1;min-width:180px;font-size:14px}
+@media(max-width:520px){.it{grid-template-columns:1fr 1fr auto}.it input:first-child{grid-column:1/-1}.prom{grid-template-columns:90px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><img src="img/isotipo.png" alt=""><h1>Admin de Las Brisas</h1><a href="index.html" target="_blank">Ver la web</a></header>
+
+  <details class="gh" id="gh">
+    <summary>Conexión con GitHub <span id="ghState">(sin conectar)</span></summary>
+    <p style="margin-top:10px">Necesitas un token <b>fine-grained</b> de GitHub con acceso solo a este repositorio y el permiso <b>Contents: Read and write</b>. Se crea en GitHub, Settings, Developer settings, Personal access tokens. No lo compartas.</p>
+    <div class="g2">
+      <label>Usuario u organización<input id="owner" autocomplete="off" autocapitalize="off"></label>
+      <label>Repositorio<input id="repo" autocomplete="off" autocapitalize="off"></label>
+      <label>Rama<input id="branch" value="main" autocomplete="off" autocapitalize="off"></label>
+      <label>Carpeta de la web (vacío si está en la raíz)<input id="dir" autocomplete="off" autocapitalize="off"></label>
+    </div>
+    <label>Token<input id="token" type="password" autocomplete="off"></label>
+    <label><input id="remember" type="checkbox" style="width:auto"> Recordar el token en este dispositivo (solo si es tuyo)</label>
+    <button class="pri" id="connect" type="button">Conectar</button>
+    <button id="forget" type="button">Olvidar token</button>
+  </details>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <main id="panel"><p>Cargando…</p></main>
+</div>
+<div class="savebar"><div class="w">
+  <span id="status" role="status">Sin cambios.</span>
+  <button id="download" type="button">Descargar content.json</button>
+  <button id="publish" class="pri" type="button" disabled>Publicar cambios</button>
+</div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function h(tag,attr,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attr||{})){if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k==='class')e.className=v;else if(k==='value')e.value=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e}
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima'});
+const uid=()=>Math.random().toString(36).slice(2,9);
+let D=null,dirty=false,busy=false,tab='promos',connected=false,baseSha=null;
+
+const status=t=>$('status').textContent=t;
+function touch(){dirty=true;status('Hay cambios sin publicar.');$('publish').disabled=!connected}
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+
+/* ---------- GitHub ---------- */
+const cfg=()=>({owner:$('owner').value.trim(),repo:$('repo').value.trim(),branch:$('branch').value.trim()||'main',dir:$('dir').value.trim().replace(/^\/+|\/+$/g,''),token:$('token').value.trim()});
+const path=p=>{const d=cfg().dir;return d?d+'/'+p:p};
+async function api(url,opt={}){
+  const c=cfg();
+  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}${url}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...opt.headers}});
+  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
+  return r.json();
+}
+const explain=e=>e.status===401?'El token no es válido o venció.':e.status===403?'El token no tiene permiso para escribir en este repositorio.':e.status===404?'No encontré el repositorio, la rama o content.json. Revisa los datos.':e.status===422?'Alguien publicó al mismo tiempo. Intenta de nuevo.':'No hay conexión con GitHub. Intenta de nuevo.';
+const b64utf8=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+
+async function connect(){
+  const c=cfg();
+  if(!c.owner||!c.repo||!c.token){status('Completa usuario, repositorio y token.');return}
+  if(dirty&&!confirm('Al conectar se vuelve a cargar lo publicado y perderás los cambios. ¿Seguir?'))return;
+  status('Conectando…');
+  try{
+    const f=await api(`/contents/${path('content.json')}?ref=${encodeURIComponent(c.branch)}`);
+    baseSha=f.sha;load(JSON.parse(b64utf8(f.content)));
+    connected=true;dirty=false;$('publish').disabled=true;
+    $('ghState').textContent='(conectado)';$('gh').open=false;status('Conectado. Edita y publica.');
+    try{const{token,...rest}=c;localStorage.setItem('brisas-gh',JSON.stringify(rest));
+      if($('remember').checked)localStorage.setItem('brisas-token',token);else localStorage.removeItem('brisas-token')}catch(e){}
+  }catch(e){connected=false;status(explain(e))}
+}
+
+// Sube fotos nuevas y content.json en un solo commit
+async function publish(){
+  if(busy)return;busy=true;$('publish').disabled=true;status('Publicando… no cierres esta página.');
+  const c=cfg(),out=finalData();
+  try{
+    const ref=await api(`/git/ref/heads/${c.branch}`);
+    const remote=await api(`/contents/${path('content.json')}?ref=${ref.object.sha}`);
+    if(remote.sha!==baseSha){status('La web cambió desde otro dispositivo. Vuelve a tocar Conectar y repite tus cambios.');return}
+    const head=await api(`/git/commits/${ref.object.sha}`);
+    const tree=[];
+    for(const[obj,key]of photoSlots(out)){
+      const v=obj[key];if(!v||!v.startsWith('data:'))continue;
+      const name='img/'+uid()+'.jpg';
+      const blob=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:v.split(',')[1],encoding:'base64'})});
+      tree.push({path:path(name),mode:'100644',type:'blob',sha:blob.sha});obj[key]=name;
+    }
+    const json=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:JSON.stringify(out,null,1),encoding:'utf-8'})});
+    tree.push({path:path('content.json'),mode:'100644',type:'blob',sha:json.sha});
+    const nt=await api('/git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree})});
+    const commit=await api('/git/commits',{method:'POST',body:JSON.stringify({message:'Actualizar carta y promociones desde el admin',tree:nt.sha,parents:[ref.object.sha]})});
+    await api(`/git/refs/heads/${c.branch}`,{method:'PATCH',body:JSON.stringify({sha:commit.sha})});
+    baseSha=json.sha;D=out;dirty=false;paint();
+    status('Publicado. La web se actualiza en 1 o 2 minutos.');
+  }catch(e){status(explain(e))}
+  finally{busy=false;$('publish').disabled=!(connected&&dirty)}
+}
+
+/* ---------- datos ---------- */
+function photoSlots(d){return[[d,'banner'],...d.promos.map(x=>[x,'img']),...d.platos.map(x=>[x,'img']),...d.carta.map(x=>[x,'img'])]}
+const allLimited=d=>[...d.promos,...d.carta.flatMap(c=>c.items)];
+function finalData(){
+  const d=JSON.parse(JSON.stringify(D));
+  d.promos=d.promos.filter(p=>p.img&&p.name.trim());
+  d.platos=d.platos.filter(p=>p.img);
+  d.carta.forEach(c=>c.items=c.items.filter(x=>x.n.trim()&&/\d/.test(x.p)));
+  d.cuposAt=allLimited(d).some(x=>x.cupos!=null)?today():null;
+  return d;
+}
+function load(d){
+  if(d.cuposAt!==today())allLimited(d).forEach(x=>x.cupos=null);
+  D=d;paint();
+}
+
+/* ---------- pantalla ---------- */
+function resize(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
+const photoBtn=(label,cb)=>h('label',{class:'file'},label,h('input',{type:'file',accept:'image/*',onchange:async e=>{const f=e.target.files[0];if(!f)return;try{cb(await resize(f));touch();paint()}catch(x){status('No se pudo leer esa imagen. Usa una foto JPG o PNG.')}}}));
+const field=(label,obj,key,extra={})=>h('label',{},label,h('input',{value:obj[key]??'',...extra,oninput:e=>{let v=e.target.value;if(extra.type==='number')v=v===''?(key==='cupos'?null:0):Math.max(0,+v);obj[key]=v;touch()}}));
+function order(list,i){
+  const mv=k=>{[list[i],list[i+k]]=[list[i+k],list[i]];touch();paint()};
+  return[h('button',{type:'button',disabled:i===0,onclick:()=>mv(-1)},'Subir'),h('button',{type:'button',disabled:i===list.length-1,onclick:()=>mv(1)},'Bajar'),
+    h('button',{type:'button',class:'del',onclick:()=>{if(confirm('¿Quitar este elemento?')){list.splice(i,1);touch();paint()}}},'Quitar')];
+}
+
+const VIEWS={
+  promos:()=>[h('p',{},'Los cupos valen solo el día en que publicas. Vacío es sin límite y 0 es agotado.'),
+    ...D.promos.map((p,i)=>h('div',{class:'card prom'},
+      h('div',{},p.img?h('img',{class:'ph',src:p.img,alt:''}):h('div',{class:'ph'}),photoBtn('Cambiar foto',v=>p.img=v)),
+      h('div',{},field('Nombre',p,'name'),field('Qué incluye',p,'desc'),h('div',{class:'g2'},field('Precio en soles',p,'price',{type:'number',min:'0',step:'0.5'}),field('Cupos de hoy',p,'cupos',{type:'number',min:'0',placeholder:'Sin límite'})),h('div',{class:'acts'},order(D.promos,i))))),
+    h('button',{type:'button',class:'pri',onclick:()=>{D.promos.push({id:uid(),img:'',name:'',desc:'',price:0,cupos:null});touch();paint()}},'Agregar promoción'),
+    h('p',{},'Una promoción nueva necesita foto y nombre; si falta algo no se publica.')],
+  carta:()=>[h('p',{},'Cada plato necesita nombre y precio. Varios precios se escriben así: S/ 20 · 25 · 30. La última casilla son los cupos de hoy.'),
+    ...D.carta.map((c,i)=>h('div',{class:'card'},
+      h('div',{class:'g2'},field('Categoría',c,'name'),h('label',{},'Icono',h('select',{onchange:e=>{c.icon=e.target.value;touch()}},[['pollo','Pollo'],['ceviche','Ceviche'],['marino','Pescado'],['carne','Carne'],['bebida','Bebida'],['plato','Plato']].map(([v,t])=>h('option',{value:v,selected:c.icon===v},t))))),
+      c.img&&h('img',{class:'ph',src:c.img,alt:'',style:'max-width:160px;aspect-ratio:4/3;object-fit:cover'}),photoBtn(c.img?'Cambiar foto de la categoría':'Poner foto a la categoría',v=>c.img=v),
+      h('div',{style:'margin-top:12px'},c.items.map((x,j)=>h('div',{class:'it'},
+        ...[['n','Plato'],['p','S/ 20'],['cupos','Cupos']].map(([k,ph])=>h('input',{value:x[k]??'',placeholder:ph,'aria-label':k==='n'?'Nombre del plato':k==='p'?'Precio':'Cupos de hoy',type:k==='cupos'?'number':'text',min:'0',oninput:e=>{x[k]=k==='cupos'?(e.target.value===''?null:Math.max(0,+e.target.value)):e.target.value;touch()}})),
+        h('button',{type:'button',class:'del','aria-label':'Quitar '+x.n,onclick:()=>{c.items.splice(j,1);touch();paint()}},'Quitar')))),
+      h('div',{class:'acts'},h('button',{type:'button',class:'pri',onclick:()=>{c.items.push({id:uid(),n:'',p:'',cupos:null});touch();paint()}},'Agregar plato'),order(D.carta,i)))),
+    h('button',{type:'button',class:'pri',onclick:()=>{D.carta.push({id:uid(),name:'Nueva categoría',icon:'plato',img:'',items:[]});touch();paint()}},'Agregar categoría')],
+  platos:()=>[h('p',{},'Estas fotos giran en la rueda. Solo se muestran, no se piden.'),
+    h('div',{class:'fotos'},D.platos.map((p,i)=>h('div',{class:'card'},p.img&&h('img',{class:'ph',src:p.img,alt:''}),field('Nombre',p,'cap'),photoBtn('Cambiar foto',v=>p.img=v),h('div',{class:'acts'},order(D.platos,i))))),
+    h('p',{}),photoBtn('Agregar foto de un plato',v=>D.platos.push({id:uid(),img:v,cap:'Nuevo plato'}))],
+  negocio:()=>{const N=D.negocio;return[h('div',{class:'card'},field('Frase principal',N,'titular'),field('WhatsApp con código 51',N,'whatsapp',{inputmode:'numeric'}),field('Dirección',N,'direccion'),field('Formas de pago',N,'pagos'),field('Enlace de Google Maps',N,'maps'),field('Enlace de Facebook',N,'facebook')),
+    h('div',{class:'card'},h('h3',{},'Foto de portada'),h('p',{},''),h('img',{class:'ph',src:D.banner,alt:'',style:'max-width:240px'}),photoBtn('Cambiar foto de portada',v=>D.banner=v))]}
+};
+function paint(){
+  $('tabs').replaceChildren(...[['promos','Promociones'],['carta','Carta'],['platos','Fotos'],['negocio','Negocio']].map(([k,t])=>h('button',{type:'button',role:'tab','aria-selected':String(tab===k),class:tab===k?'on':'',onclick:()=>{tab=k;paint();scrollTo(0,0)}},t)));
+  if(!D)return;
+  const y=scrollY;$('panel').replaceChildren(...VIEWS[tab]());scrollTo(0,y);
+}
+
+/* ---------- inicio ---------- */
+$('connect').onclick=connect;
+$('publish').onclick=publish;
+$('forget').onclick=()=>{try{localStorage.removeItem('brisas-token')}catch(e){}$('token').value='';$('remember').checked=false;connected=false;$('publish').disabled=true;$('ghState').textContent='(sin conectar)';status('Token borrado de este dispositivo.')};
+$('download').onclick=()=>{
+  if(!D)return;
+  const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(finalData(),null,1)],{type:'application/json'})),download:'content.json'});
+  document.body.append(a);a.click();a.remove();status('Descargado. Reemplaza el content.json de tu repositorio por este.');
+};
+(async()=>{
+  // en GitHub Pages se rellenan solos el usuario y el repositorio
+  if(location.hostname.endsWith('.github.io')){const u=location.hostname.split('.')[0],parts=location.pathname.split('/').slice(1,-1);$('owner').value=u;$('repo').value=parts[0]||u+'.github.io';$('dir').value=parts.slice(1).join('/')}
+  try{const c=JSON.parse(localStorage.getItem('brisas-gh')||'{}');for(const k in c)if(c[k]&&$(k))$(k).value=c[k];const t=localStorage.getItem('brisas-token');if(t){$('token').value=t;$('remember').checked=true}}catch(e){}
+  paint();
+  if($('token').value){await connect();if(connected)return}
+  try{const r=await fetch('content.json',{cache:'no-store'});load(await r.json());$('gh').open=true}
+  catch(e){$('panel').replaceChildren(h('p',{},'Para editar, abre este archivo desde tu hosting o conecta GitHub arriba.'))}
+})();
+</script>
+</body>
+</html>
